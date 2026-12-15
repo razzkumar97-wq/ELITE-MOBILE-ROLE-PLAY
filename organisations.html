@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="ELITE MOBILE RP - Official organisations of the city.">
+<title>Organisations | ELITE MOBILE RP</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tools{max-width:700px;margin:0 auto 18px;text-align:left}
+.mini{background:#0d0d10;color:var(--gold2);border:1px solid var(--line);padding:9px 14px;border-radius:10px;margin-right:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif}
+.cat summary{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.cat summary em{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
+.orgtype{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:11px;letter-spacing:2px;margin:14px 0 4px}
+.ob{background:#08080a;border:1px solid #1f1b0e;border-radius:12px;padding:14px 16px;margin-top:12px}
+.ob h4{font-family:Cinzel,serif;color:var(--gold2);font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.ob p{color:#cfccbf;font-size:14px;margin:0}
+.ob ul{margin-left:18px;color:#cfccbf;font-size:14px}
+.ob li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#17130a;border:1px solid var(--gold3);color:var(--gold2);padding:5px 12px;border-radius:20px;font-size:12px}
+.cat .btn{margin:16px 0 4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none">ELITE MOBILE RP</a>
+    <button class="signin" id="signBtn" onclick="openModal()">Sign In</button>
+  </div>
+  <nav><a href="index.html">Home</a><a href="about.html">About Game</a><a href="rules.html">RP Rules</a><a href="organisations.html" class="on">Organisations</a><a href="join.html">How to Join</a></nav>
+</header>
+<main>
+<div class="pagehead"><h1>OFFICIAL ORGANISATIONS</h1></div>
+<section>
+<p class="desc">8 organisations to choose from. Tap an organisation to read its duties, ranks, requirements and features.</p>
+<div class="tools"><div><button class="mini" onclick="setAll(true)">Expand All</button><button class="mini" onclick="setAll(false)">Collapse All</button></div></div>
+<div class="rules">
+<details class="cat" open><summary>🏛️ Government House <em>GOV</em></summary>
+<div class="orgtype">GOVERNMENT / STATE</div>
+<div class="ob"><h4>About</h4><p>The Government House is the executive authority of the city. It writes the laws, manages the treasury, issues licenses and makes sure the city is run fairly. Members shape the story of the whole server through the decisions they make.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Create, announce and update city laws</li><li>Manage the city treasury, taxes and public budget</li><li>Issue business, weapon and driving licenses</li><li>Hold press conferences and public meetings</li><li>Work with Police, Military and Medical to keep the city stable</li><li>Handle citizen complaints and city projects</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Mayor</span><span>Deputy Mayor</span><span>Minister</span><span>Government Advisor</span><span>Government Clerk</span><span>Assistant</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Mature, calm and professional roleplay</li><li>Good knowledge of the server rules</li><li>Strong writing and speaking skills</li><li>Passing an interview with staff</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Weekly city meetings and votes</li><li>Official announcements and city events</li><li>Election and appointment system</li><li>Treasury and tax roleplay</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>🚔 Police Department <em>PD</em></summary>
+<div class="orgtype">GOVERNMENT / STATE</div>
+<div class="ob"><h4>About</h4><p>The Police Department keeps the peace in the city. Officers patrol the streets, respond to crimes, investigate cases and arrest suspects. Every officer must act fairly, follow the law and respect the rights of citizens.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Patrol the streets and respond to emergency calls</li><li>Enforce traffic rules and stop dangerous driving</li><li>Investigate crimes and collect evidence</li><li>Arrest suspects and bring them to the station</li><li>Handle robberies, hostage situations and pursuits</li><li>Work with Medical and Government during large incidents</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Chief of Police</span><span>Deputy Chief</span><span>Captain</span><span>Sergeant</span><span>Officer</span><span>Cadet</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Clean record with no recent bans</li><li>Full understanding of Fear RP, NLR and use of force</li><li>Fair and professional behavior at all times</li><li>Passing the written test and interview</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Police academy training for new cadets</li><li>Patrol cars, uniforms and radio roleplay</li><li>Interrogation and evidence roleplay</li><li>Special units, such as Traffic and Detective</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>🎖️ Military Unit <em>MIL</em></summary>
+<div class="orgtype">GOVERNMENT / STATE</div>
+<div class="ob"><h4>About</h4><p>The Military Unit protects the borders of the city and supports the state during emergencies. It works with strict discipline, rank and order. Military members train, guard restricted zones and escort important convoys.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Guard the base and restricted military zones</li><li>Protect convoys and important government members</li><li>Train recruits and run drills</li><li>Defend the city during major threats</li><li>Support the Police during emergencies when asked</li><li>Control the borders and check unauthorized entry</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Commander</span><span>Colonel</span><span>Major</span><span>Captain</span><span>Sergeant</span><span>Soldier</span><span>Recruit</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Strong discipline and respect for the chain of command</li><li>Ability to follow orders and work in a team</li><li>No history of Non-RP or combat logging</li><li>Passing the interview and basic training</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Military base with restricted zones</li><li>Training, drills and ranks</li><li>Convoy and escort missions</li><li>Rules of engagement and base security roleplay</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>🚑 Medical Department <em>EMS</em></summary>
+<div class="orgtype">GOVERNMENT / STATE</div>
+<div class="ob"><h4>About</h4><p>The Medical Department saves lives. Doctors and paramedics respond to accidents, shootings and emergencies, and treat patients at the City Hospital. Medics help everyone, no matter which side they are on.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Respond to injured players and medical calls</li><li>Treat and revive patients with proper roleplay</li><li>Run the City Hospital reception and wards</li><li>Transport patients by ambulance</li><li>Give medical certificates and health checks</li><li>Support large events and emergencies</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Chief Medical Officer</span><span>Head Doctor</span><span>Doctor</span><span>Paramedic</span><span>Nurse</span><span>Trainee</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Calm and caring roleplay</li><li>Willingness to help every patient fairly</li><li>Understanding of medical roleplay rules</li><li>Passing the interview with staff</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Hospital with reception, wards and an operating room</li><li>Ambulances and emergency responses</li><li>Realistic treatment and recovery roleplay</li><li>Medical training for new members</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>📡 News Network <em>NEWS</em></summary>
+<div class="orgtype">GOVERNMENT / STATE</div>
+<div class="ob"><h4>About</h4><p>The News Network tells the city what is happening. Reporters cover crimes, events, elections and city stories. A good reporter is honest, curious and keeps citizens informed.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Report breaking news and city events</li><li>Interview citizens, officers and officials</li><li>Host live shows and press conferences</li><li>Write articles and make announcements</li><li>Advertise businesses and city events</li><li>Investigate stories and share facts</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Editor in Chief</span><span>Senior Reporter</span><span>Reporter</span><span>Camera Operator</span><span>Intern</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Good communication and creative roleplay</li><li>Honest reporting with no fake news that breaks roleplay</li><li>Respect for privacy and the rules</li><li>Passing a short interview</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Live news broadcasts</li><li>City newspaper and announcements</li><li>Interviews and special reports</li><li>Paid advertisements for businesses</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>⚙️ State Services <em>SVC</em></summary>
+<div class="orgtype">GOVERNMENT / STATE</div>
+<div class="ob"><h4>About</h4><p>State Services keep the city running every day. Mechanics repair vehicles, tow trucks clear the roads, drivers move people around and workers maintain city property. It is a good place for players who enjoy civilian roleplay.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Repair and tow vehicles</li><li>Drive taxis, buses and delivery vehicles</li><li>Maintain roads, power and city property</li><li>Support events with logistics</li><li>Respond to service calls from citizens</li><li>Work with businesses and the Government</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Service Director</span><span>Team Leader</span><span>Senior Worker</span><span>Worker</span><span>Trainee</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Friendly and helpful roleplay</li><li>Reliable and active on the server</li><li>Fair prices and honest work</li><li>Passing a short interview</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Mechanic shops and tow service</li><li>Taxi and delivery jobs</li><li>Regular pay and promotions</li><li>Easy to join for new players</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>💼 Business and Civilian Life <em>BIZ</em></summary>
+<div class="orgtype">CIVILIAN</div>
+<div class="ob"><h4>About</h4><p>Not everyone has to join a state organisation. Citizens can open businesses, work normal jobs, own property and build a story outside the law. Shops, restaurants, car dealers and clubs make the city feel alive.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Open and run a business after staff approval</li><li>Hire employees and manage payments</li><li>Roleplay a normal civilian life</li><li>Buy houses, vehicles and property</li><li>Host events and parties</li><li>Work with the Government for licenses</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Business Owner</span><span>Manager</span><span>Employee</span><span>Freelancer</span><span>Citizen</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>A clear business idea and story</li><li>Realistic prices and honest trade</li><li>Staff approval before opening</li><li>Active roleplay in the business</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Licenses and business permits</li><li>Employee management</li><li>Property and vehicle ownership</li><li>City events and promotions</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+<details class="cat"><summary>🕶️ Criminal Organisations <em>CRIM</em></summary>
+<div class="orgtype">UNDERGROUND</div>
+<div class="ob"><h4>About</h4><p>Criminal organisations bring danger and drama to the city. Gangs, mafias and crews can run illegal businesses, control areas and plan big crimes. They must always follow the Criminal Roleplay Rules and keep every action realistic.</p></div>
+<div class="ob"><h4>Responsibilities</h4><ul><li>Build a gang story with its own rules and members</li><li>Plan robberies, heists and deals with proper roleplay</li><li>Control territory and make alliances</li><li>Roleplay conflicts and rivalries with other groups</li><li>Hide from the Police and face the consequences</li><li>Follow the cooldowns and limits set by staff</li></ul></div>
+<div class="ob"><h4>Ranks</h4><div class="chips"><span>Boss</span><span>Underboss</span><span>Captain</span><span>Member</span><span>Associate</span></div></div>
+<div class="ob"><h4>Requirements</h4><ul><li>Staff approval for the group and its story</li><li>Strong understanding of Fear RP, RDM and NLR</li><li>No random violence, only story-driven crime</li><li>Respect towards all players out of character</li></ul></div>
+<div class="ob"><h4>Features</h4><ul><li>Gang stories with territories</li><li>Heists and large crime events</li><li>Alliances and rivalries</li><li>Consequences like arrests and fines</li></ul></div>
+<a class="btn gold" href="join.html">HOW TO APPLY</a>
+</details>
+</div></section>
+</main>
+<footer>
+  &copy; 2026 ELITE MOBILE RP. ALL RIGHTS RESERVED.
+  <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
+</footer>
+<script src="script.js"></script>
+<script>
+function setAll(open){
+  var c = document.querySelectorAll('.cat');
+  for (var i = 0; i < c.length; i++) c[i].open = open;
+}
+</script>
+</body>
+</html>
