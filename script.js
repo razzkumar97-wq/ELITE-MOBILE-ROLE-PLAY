@@ -5,6 +5,15 @@ icon.type = 'image/svg+xml';
 icon.href = 'logo.svg';
 document.head.appendChild(icon);
 
+// Menu: add the Staff tab to every page that does not have it yet.
+var nav = document.querySelector('nav');
+if (nav && !nav.querySelector('a[href="staff.html"]')) {
+  var staffLink = document.createElement('a');
+  staffLink.href = 'staff.html';
+  staffLink.textContent = 'Staff';
+  nav.appendChild(staffLink);
+}
+
 // Sign In popup (demo). It is created by JavaScript so every page shares it.
 var mode = 'login';
 var box = document.createElement('div');
