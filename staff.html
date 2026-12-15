@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="ELITE MOBILE RP - Meet the staff team.">
+<title>Staff | ELITE MOBILE RP</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tools{max-width:700px;margin:0 auto 18px;text-align:left}
+.tools input{width:100%;padding:13px 14px;background:#0c0c0e;color:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;font-family:Inter,sans-serif}
+.role{display:inline-block;background:#17130a;border:1px solid var(--gold3);color:var(--gold2);padding:4px 12px;border-radius:20px;font-size:12px;margin-top:6px}
+.hide{display:none}
+#none{text-align:center;color:#cfccbf;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none">ELITE MOBILE RP</a>
+    <button class="signin" id="signBtn" onclick="openModal()">Sign In</button>
+  </div>
+  <nav><a href="index.html">Home</a><a href="about.html">About Game</a><a href="rules.html">RP Rules</a><a href="organisations.html">Organisations</a><a href="join.html">How to Join</a><a href="announcements.html">Announcements</a><a href="staff.html" class="on">Staff</a></nav>
+</header>
+<main>
+
+<div class="pagehead"><h1>STAFF TEAM</h1></div>
+<section>
+  <p class="desc">Meet the people who run and protect the city. Type a name or a role to search.</p>
+  <div class="tools"><input id="q" placeholder="Search staff..." autocomplete="off"></div>
+  <div class="grid" id="list"></div>
+  <p id="none" class="hide">No staff found.</p>
+</section>
+</main>
+<footer>
+  &copy; 2026 ELITE MOBILE RP. ALL RIGHTS RESERVED.
+  <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
+</footer>
+<script src="script.js"></script>
+<script>
+var staff = [
+  {name: "Name One", role: "Owner"},
+  {name: "Name Two", role: "Co-Owner"},
+  {name: "Name Three", role: "Admin"},
+  {name: "Name Four", role: "Moderator"},
+  {name: "Name Five", role: "Helper"}
+];
+
+var list = document.getElementById('list');
+for (var i = 0; i < staff.length; i++) {
+  var c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML = '<div class="icon">&#128081;</div><h3></h3><span class="role"></span>';
+  c.querySelector('h3').textContent = staff[i].name;
+  c.querySelector('.role').textContent = staff[i].role;
+  list.appendChild(c);
+}
+
+document.getElementById('q').addEventListener('input', function(){
+  var s = this.value.toLowerCase().trim();
+  var cards = list.querySelectorAll('.card');
+  var shown = 0;
+  for (var i = 0; i < cards.length; i++) {
+    var ok = cards[i].textContent.toLowerCase().indexOf(s) !== -1;
+    cards[i].classList.toggle('hide', !ok);
+    if (ok) shown++;
+  }
+  document.getElementById('none').classList.toggle('hide', shown > 0);
+});
+</script>
+</body>
+</html>
