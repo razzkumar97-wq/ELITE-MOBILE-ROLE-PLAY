@@ -1,57 +1,46 @@
-<style>
-  body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    margin: 0;
-  }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px;
-    background: #101010;
-    border-bottom: 1px solid #aa872d;
-  }
-  .logo {
-    color: #e4c45d;
-    font-family: Georgia, serif;
-    font-size: 18px;
-    font-weight: bold;
-  }
-  .signin {
-    background: #d4af37;
-    color: black;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    border: none;
-  }
-  nav {
-    display: flex;
-    gap: 10px;
-    padding: 10px;
-    overflow-x: auto;
-  }
-  nav a {
-    color: #ddd;
-    border: 1px solid #39301c;
-    padding: 8px 14px;
-    border-radius: 8px;
-    text-decoration: none;
-    white-space: nowrap;
-    font-size: 13px;
-  }
-</style>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="ELITE MOBILE RP - Your City. Your Rules. Your Legacy.">
+<title>Home | ELITE MOBILE RP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 <header>
-  <div class="logo">ELITE MOBILE RP</div>
-  <button class="signin">Sign In</button>
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none">ELITE MOBILE RP</a>
+    <button class="signin" id="signBtn" onclick="openModal()">Sign In</button>
+  </div>
+  <nav><a href="index.html" class="on">Home</a><a href="about.html">About Game</a><a href="rules.html">RP Rules</a><a href="organisations.html">Organisations</a><a href="join.html">How to Join</a></nav>
 </header>
+<main>
 
-<nav>
-  <a href="#">Home</a>
-  <a href="#">About Game</a>
-  <a href="#">RP Rules</a>
-  <a href="#">Organisations</a>
-</nav>
+<div class="hero">
+  <p class="tag">GAME UNDER DEVELOPMENT</p>
+  <h1>ELITE<br>MOBILE RP</h1>
+  <p class="slogan">YOUR CITY. YOUR RULES. YOUR LEGACY.</p>
+  <a class="btn gold" href="https://discord.gg/eYpE6sG2Z" target="_blank" rel="noopener noreferrer">JOIN DISCORD</a>
+  <a class="btn outline" href="about.html">EXPLORE CITY</a>
+  <span class="btn off">DOWNLOAD &middot; COMING SOON</span>
+</div>
+<section>
+  <h2>WELCOME TO THE CITY</h2>
+  <p class="desc">Build a character, choose a career and write your own story. Start exploring below.</p>
+  <div class="grid">
+    <a class="card" href="about.html"><div class="icon">&#127751;</div><h3>ABOUT GAME</h3><p>What ELITE MOBILE RP is all about.</p><span class="more">OPEN &rarr;</span></a>
+    <a class="card" href="rules.html"><div class="icon">&#128220;</div><h3>RP RULES</h3><p>Play fair and stay in character.</p><span class="more">OPEN &rarr;</span></a>
+    <a class="card" href="organisations.html"><div class="icon">&#128737;&#65039;</div><h3>ORGANISATIONS</h3><p>Police, government, medical and more.</p><span class="more">OPEN &rarr;</span></a>
+    <a class="card" href="join.html"><div class="icon">&#128640;</div><h3>HOW TO JOIN</h3><p>Four simple steps to start.</p><span class="more">OPEN &rarr;</span></a>
+  </div>
+</section>
+</main>
+<footer>
+  &copy; 2026 ELITE MOBILE RP. ALL RIGHTS RESERVED.
+  <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
