@@ -1,3 +1,10 @@
+// Favicon: the small logo in the browser tab. Added by JavaScript so every page shares it.
+var icon = document.createElement('link');
+icon.rel = 'icon';
+icon.type = 'image/svg+xml';
+icon.href = 'logo.svg';
+document.head.appendChild(icon);
+
 // Sign In popup (demo). It is created by JavaScript so every page shares it.
 var mode = 'login';
 var box = document.createElement('div');
