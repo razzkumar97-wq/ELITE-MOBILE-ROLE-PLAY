@@ -13,6 +13,11 @@
 .hero>*{position:relative;z-index:1}
 .hero .sky{position:absolute;left:0;bottom:0;width:100%;height:100px;z-index:0}
 
+.count{display:flex;justify-content:center;gap:8px;margin:18px auto 22px}
+.count div{background:#0c0c0e;border:1px solid #2a2412;border-radius:10px;padding:10px 0;min-width:62px}
+.count b{display:block;font-family:'JetBrains Mono',monospace;font-size:24px;color:#f0d36d}
+.count small{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:#b58a22}
+
 .btn.off{position:relative;overflow:hidden;display:inline-block;background:#17130a;color:#f0d36d;border:1px solid #d4af37;animation:glow 2.2s ease-in-out infinite}
 .btn.off::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
 @keyframes glow{
@@ -69,6 +74,14 @@
   <p class="tag">GAME UNDER DEVELOPMENT</p>
   <h1>ELITE<br>MOBILE RP</h1>
   <p class="slogan">YOUR CITY. YOUR RULES. YOUR LEGACY.</p>
+
+  <div class="count" id="count">
+    <div><b id="cd">00</b><small>DAYS</small></div>
+    <div><b id="ch">00</b><small>HOURS</small></div>
+    <div><b id="cm">00</b><small>MINS</small></div>
+    <div><b id="cs">00</b><small>SECS</small></div>
+  </div>
+
   <a class="btn gold" href="https://discord.gg/eYpE6sG2Z" target="_blank" rel="noopener noreferrer">JOIN DISCORD</a>
   <a class="btn outline" href="about.html">EXPLORE CITY</a>
   <span class="btn off">DOWNLOAD &middot; COMING SOON</span>
@@ -89,5 +102,25 @@
   <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
 </footer>
 <script src="script.js"></script>
+<script>
+var launch = new Date("2027-05-13T00:00:00+05:45").getTime();
+
+function pad(n){ return n < 10 ? "0" + n : n; }
+
+function tick(){
+  var left = launch - Date.now();
+  if(left <= 0){
+    document.getElementById("count").innerHTML = '<b style="color:#f0d36d">WE ARE LIVE!</b>';
+    return;
+  }
+  document.getElementById("cd").textContent = pad(Math.floor(left / 86400000));
+  document.getElementById("ch").textContent = pad(Math.floor(left % 86400000 / 3600000));
+  document.getElementById("cm").textContent = pad(Math.floor(left % 3600000 / 60000));
+  document.getElementById("cs").textContent = pad(Math.floor(left % 60000 / 1000));
+}
+
+tick();
+setInterval(tick, 1000);
+</script>
 </body>
 </html>
