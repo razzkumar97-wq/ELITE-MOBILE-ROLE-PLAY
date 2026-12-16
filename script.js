@@ -14,34 +14,63 @@ if (nav && !nav.querySelector('a[href="staff.html"]')) {
   nav.appendChild(staffLink);
 }
 
-// Sign In popup (demo). It is created by JavaScript so every page shares it.
+// Firebase settings. These are public and safe to show.
+var firebaseConfig = {
+  apiKey: "AIzaSyBp5qFdWkb9dRBRnyeBXqX8CMVTObRjp6Y",
+  authDomain: "elite-mobile-rp.firebaseapp.com",
+  projectId: "elite-mobile-rp",
+  storageBucket: "elite-mobile-rp.firebasestorage.app",
+  messagingSenderId: "777062955053",
+  appId: "1:777062955053:web:d0778442d82f97c99d20a4"
+};
+
+var auth = null;
+var fb = null;
+var currentUser = null;
 var mode = 'login';
+
+// Load Firebase from Google.
+var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+Promise.all([
+  import(base + 'firebase-app.js'),
+  import(base + 'firebase-auth.js')
+]).then(function(m){
+  var app = m[0].initializeApp(firebaseConfig);
+  fb = m[1];
+  auth = fb.getAuth(app);
+  fb.onAuthStateChanged(auth, function(u){ currentUser = u; showUser(); });
+}).catch(function(){});
+
+// Sign In popup. It is created by JavaScript so every page shares it.
 var box = document.createElement('div');
 box.id = 'modal';
 box.innerHTML =
   '<div class="box">' +
   '<div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabReg">Register</button></div>' +
   '<div id="msg"></div>' +
-  '<input id="user" placeholder="Username" autocomplete="off">' +
-  '<input id="pass" type="password" placeholder="Password">' +
+  '<input id="user" placeholder="Username" autocomplete="off" style="display:none">' +
+  '<input id="email" type="email" placeholder="Email" autocomplete="off">' +
+  '<input id="pass" type="password" placeholder="Password (min 6 characters)">' +
   '<button class="btn gold" id="go">LOGIN</button>' +
   '<button class="btn outline" id="close">CLOSE</button>' +
-  '<p class="note">Demo only: saves just your username in this browser. Real accounts need a server.</p>' +
+  '<p class="note">Your password is handled securely by Google Firebase. This site never sees it.</p>' +
   '</div>';
 document.body.appendChild(box);
 
-function save(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-function remove(k){ try { localStorage.removeItem(k); } catch(e){} }
-
 function showUser(){
-  var u = load('elite_user');
-  document.getElementById('signBtn').textContent = u ? u + ' ▾' : 'Sign In';
+  var b = document.getElementById('signBtn');
+  if (currentUser) {
+    var n = currentUser.displayName || currentUser.email.split('@')[0];
+    b.textContent = n + ' ▾';
+  } else {
+    b.textContent = 'Sign In';
+  }
 }
 function openModal(){
-  var u = load('elite_user');
-  if (u) {
-    if (confirm('Log out ' + u + '?')) { remove('elite_user'); showUser(); }
+  if (currentUser) {
+    if (confirm('Log out ' + (currentUser.displayName || currentUser.email) + '?')) {
+      fb.signOut(auth);
+    }
     return;
   }
   document.getElementById('msg').textContent = '';
@@ -52,19 +81,45 @@ function setTab(t){
   mode = t;
   document.getElementById('tabLogin').className = t === 'login' ? 'on' : '';
   document.getElementById('tabReg').className = t === 'reg' ? 'on' : '';
+  document.getElementById('user').style.display = t === 'reg' ? 'block' : 'none';
   document.getElementById('go').textContent = t === 'login' ? 'LOGIN' : 'CREATE ACCOUNT';
   document.getElementById('msg').textContent = '';
 }
+function niceError(code){
+  if (code === 'auth/email-already-in-use') return 'This email is already registered. Try Login.';
+  if (code === 'auth/invalid-email') return 'This email is not valid.';
+  if (code === 'auth/weak-password') return 'Password is too weak. Use at least 6 characters.';
+  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Wrong email or password.';
+  if (code === 'auth/too-many-requests') return 'Too many tries. Please wait and try again.';
+  if (code === 'auth/network-request-failed') return 'No internet. Please check your connection.';
+  return 'Something went wrong. Please try again.';
+}
 function submitForm(){
-  var u = document.getElementById('user').value.trim();
-  var p = document.getElementById('pass').value;
   var m = document.getElementById('msg');
-  if (u.length < 3) { m.textContent = 'Username must be at least 3 letters.'; return; }
+  var name = document.getElementById('user').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var p = document.getElementById('pass').value;
+  if (!auth) { m.textContent = 'Please wait a moment and try again.'; return; }
+  if (mode === 'reg' && name.length < 3) { m.textContent = 'Username must be at least 3 letters.'; return; }
+  if (email.indexOf('@') === -1) { m.textContent = 'Please enter a valid email.'; return; }
   if (p.length < 6) { m.textContent = 'Password must be at least 6 characters.'; return; }
-  save('elite_user', u);
-  document.getElementById('pass').value = '';
-  closeModal();
-  showUser();
+  m.textContent = 'Please wait...';
+  var job;
+  if (mode === 'reg') {
+    job = fb.createUserWithEmailAndPassword(auth, email, p).then(function(c){
+      return fb.updateProfile(c.user, { displayName: name });
+    });
+  } else {
+    job = fb.signInWithEmailAndPassword(auth, email, p);
+  }
+  job.then(function(){
+    currentUser = auth.currentUser;
+    document.getElementById('pass').value = '';
+    closeModal();
+    showUser();
+  }).catch(function(e){
+    m.textContent = niceError(e.code);
+  });
 }
 document.getElementById('tabLogin').onclick = function(){ setTab('login'); };
 document.getElementById('tabReg').onclick = function(){ setTab('reg'); };
