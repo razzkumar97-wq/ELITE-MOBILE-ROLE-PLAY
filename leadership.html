@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="ELITE MOBILE RP - Your City. Your Rules. Your Legacy.">
+<title>Leadership Application | ELITE MOBILE RP</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#formBox{display:none;background:#0c0c0e;border:1px solid #2a2412;border-radius:12px;padding:14px;margin:0 0 20px}
+#formBox label{display:block;color:#f0d36d;font-size:13px;margin:0 0 6px}
+#formBox input,#formBox textarea{width:100%;box-sizing:border-box;background:#050505;color:#fff;border:1px solid #2a2412;border-radius:8px;padding:10px;margin-bottom:12px;font:inherit}
+#formBox textarea{min-height:110px}
+#formMsg{color:#f0d36d;font-size:13px;margin-top:8px}
+#loginNote{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none">ELITE MOBILE RP</a>
+    <button class="signin" id="signBtn" onclick="openModal()">Sign In</button>
+  </div>
+  <nav><a href="index.html">Home</a><a href="about.html">About Game</a><a href="rules.html">RP Rules</a><a href="organisations.html">Organisations</a><a href="join.html">How to Join</a><a href="announcements.html">Announcements</a></nav>
+</header>
+<main>
+
+<div class="pagehead"><h1>LEADERSHIP APPLICATION</h1></div>
+<section>
+  <div class="box-text">Want to lead an organisation? Fill this form honestly. You can send only one Leadership application.</div>
+
+  <div class="box-text" id="loginNote">Please Sign In first to send your application.</div>
+
+  <div id="formBox">
+    <label for="aGame">Your game name</label>
+    <input id="aGame" maxlength="50" autocomplete="off" placeholder="Name in the game">
+
+    <label for="aDiscord">Discord username</label>
+    <input id="aDiscord" maxlength="40" autocomplete="off" placeholder="Your Discord username">
+
+    <label for="aExp">Experience (where did you work before?)</label>
+    <textarea id="aExp" maxlength="1000" placeholder="Tell us about your past experience."></textarea>
+
+    <label for="aReason">Why should we choose you?</label>
+    <textarea id="aReason" maxlength="2000" placeholder="Write your reason clearly."></textarea>
+
+    <label for="aHours">Hours you are active each day (1 to 24)</label>
+    <input id="aHours" type="number" min="1" max="24" placeholder="Example: 4">
+
+    <button class="btn gold" onclick="sendApplication()">SEND APPLICATION</button>
+    <div id="formMsg"></div>
+  </div>
+</section>
+</main>
+<footer>
+  &copy; 2026 ELITE MOBILE RP. ALL RIGHTS RESERVED.
+  <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
+</footer>
+<script src="script.js"></script>
+<script>
+var appType = 'leadership';
+var wasIn = null;
+
+function sendApplication(){
+  var m = document.getElementById('formMsg');
+  var game = document.getElementById('aGame').value.trim();
+  var discord = document.getElementById('aDiscord').value.trim();
+  var exp = document.getElementById('aExp').value.trim();
+  var reason = document.getElementById('aReason').value.trim();
+  var hours = parseInt(document.getElementById('aHours').value, 10);
+
+  if (!currentUser) { m.textContent = 'Please Sign In first.'; return; }
+  if (game.length < 1) { m.textContent = 'Please write your game name.'; return; }
+  if (discord.length < 2) { m.textContent = 'Please write your Discord username.'; return; }
+  if (exp.length < 10) { m.textContent = 'Please write more about your experience (at least 10 letters).'; return; }
+  if (reason.length < 20) { m.textContent = 'Please write a longer reason (at least 20 letters).'; return; }
+  if (isNaN(hours) || hours < 1 || hours > 24) { m.textContent = 'Hours must be a number from 1 to 24.'; return; }
+
+  var uname = (currentUser.displayName || currentUser.email.split('@')[0]).slice(0, 20);
+  m.textContent = 'Sending...';
+  fs.setDoc(fs.doc(db, 'applications', currentUser.uid + '_' + appType), {
+    type: appType,
+    gameName: game,
+    discord: discord,
+    experience: exp,
+    reason: reason,
+    hours: hours,
+    uid: currentUser.uid,
+    username: uname,
+    createdAt: fs.serverTimestamp()
+  }).then(function(){
+    document.getElementById('aGame').value = '';
+    document.getElementById('aDiscord').value = '';
+    document.getElementById('aExp').value = '';
+    document.getElementById('aReason').value = '';
+    document.getElementById('aHours').value = '';
+    m.textContent = 'Application sent! Our staff will review it.';
+    celebrate();
+  }).catch(function(){
+    m.textContent = 'Could not send. You may have already applied for this role.';
+  });
+}
+
+function tick(){
+  if (!db || !fs) return;
+  var inNow = !!currentUser;
+  if (inNow !== wasIn) {
+    wasIn = inNow;
+    document.getElementById('formBox').style.display = inNow ? 'block' : 'none';
+    document.getElementById('loginNote').style.display = inNow ? 'none' : 'block';
+  }
+}
+setInterval(tick, 500);
+</script>
+</body>
+</html>
