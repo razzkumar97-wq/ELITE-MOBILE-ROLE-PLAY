@@ -26,6 +26,8 @@ var firebaseConfig = {
 
 var auth = null;
 var fb = null;
+var db = null;
+var fs = null;
 var currentUser = null;
 var mode = 'login';
 
@@ -33,13 +35,27 @@ var mode = 'login';
 var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
 Promise.all([
   import(base + 'firebase-app.js'),
-  import(base + 'firebase-auth.js')
+  import(base + 'firebase-auth.js'),
+  import(base + 'firebase-firestore.js')
 ]).then(function(m){
   var app = m[0].initializeApp(firebaseConfig);
   fb = m[1];
+  fs = m[2];
   auth = fb.getAuth(app);
+  db = fs.getFirestore(app);
   fb.onAuthStateChanged(auth, function(u){ currentUser = u; showUser(); });
 }).catch(function(){});
+
+// Save the player's username in the public players list (only once per account).
+function savePlayer(u, name){
+  if (!db || !u) return Promise.resolve();
+  var ref = fs.doc(db, 'players', u.uid);
+  return fs.getDoc(ref).then(function(s){
+    if (!s.exists()) {
+      return fs.setDoc(ref, { username: name, createdAt: fs.serverTimestamp() });
+    }
+  }).catch(function(){});
+}
 
 // Sign In popup. It is created by JavaScript so every page shares it.
 var box = document.createElement('div');
@@ -50,7 +66,7 @@ box.innerHTML =
   '<div id="msg"></div>' +
   '<input id="user" placeholder="Username" autocomplete="off" style="display:none">' +
   '<input id="email" type="email" placeholder="Email" autocomplete="off">' +
-  '<input id="pass" type="password" placeholder="Password (min 6 characters)">' +
+  '<input id="pass" type="password" placeholder="Password">' +
   '<button class="btn gold" id="go">LOGIN</button>' +
   '<button class="btn outline" id="close">CLOSE</button>' +
   '<p class="note">Your password is handled securely by Google Firebase. This site never sees it.</p>' +
@@ -101,16 +117,22 @@ function submitForm(){
   var p = document.getElementById('pass').value;
   if (!auth) { m.textContent = 'Please wait a moment and try again.'; return; }
   if (mode === 'reg' && name.length < 3) { m.textContent = 'Username must be at least 3 letters.'; return; }
+  if (mode === 'reg' && name.length > 20) { m.textContent = 'Username can be at most 20 letters.'; return; }
   if (email.indexOf('@') === -1) { m.textContent = 'Please enter a valid email.'; return; }
   if (p.length < 6) { m.textContent = 'Password must be at least 6 characters.'; return; }
   m.textContent = 'Please wait...';
   var job;
   if (mode === 'reg') {
     job = fb.createUserWithEmailAndPassword(auth, email, p).then(function(c){
-      return fb.updateProfile(c.user, { displayName: name });
+      return fb.updateProfile(c.user, { displayName: name }).then(function(){
+        return savePlayer(c.user, name);
+      });
     });
   } else {
-    job = fb.signInWithEmailAndPassword(auth, email, p);
+    job = fb.signInWithEmailAndPassword(auth, email, p).then(function(c){
+      var n = (c.user.displayName || c.user.email.split('@')[0]).slice(0, 20);
+      return n.length >= 3 ? savePlayer(c.user, n) : null;
+    });
   }
   job.then(function(){
     currentUser = auth.currentUser;
