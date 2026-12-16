@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="ELITE MOBILE RP - Search registered players.">
+<title>Players | ELITE MOBILE RP</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tools{max-width:700px;margin:0 auto 18px;text-align:left}
+.tools input{width:100%;padding:13px 14px;background:#0c0c0e;color:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;font-family:Inter,sans-serif}
+.joined{display:block;color:#cfccbf;font-size:12px;margin-top:6px}
+.hide{display:none}
+#status{text-align:center;color:#cfccbf;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none">ELITE MOBILE RP</a>
+    <button class="signin" id="signBtn" onclick="openModal()">Sign In</button>
+  </div>
+  <nav><a href="index.html">Home</a><a href="about.html">About Game</a><a href="rules.html">RP Rules</a><a href="organisations.html">Organisations</a><a href="join.html">How to Join</a><a href="announcements.html">Announcements</a><a href="staff.html">Staff</a><a href="players.html" class="on">Players</a></nav>
+</header>
+<main>
+
+<div class="pagehead"><h1>PLAYER SEARCH</h1></div>
+<section>
+  <p class="desc">Find registered players by username.</p>
+  <div class="tools"><input id="q" placeholder="Search players..." autocomplete="off"></div>
+  <p id="status">Loading players...</p>
+  <div class="grid" id="list"></div>
+</section>
+</main>
+<footer>
+  &copy; 2026 ELITE MOBILE RP. ALL RIGHTS RESERVED.
+  <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
+</footer>
+<script src="script.js"></script>
+<script>
+var list = document.getElementById('list');
+var status = document.getElementById('status');
+var tries = 0;
+
+function loadPlayers(){
+  if (!db) {
+    tries++;
+    if (tries > 40) { status.textContent = 'Could not load players. Please refresh the page.'; return; }
+    setTimeout(loadPlayers, 300);
+    return;
+  }
+  var q = fs.query(fs.collection(db, 'players'), fs.orderBy('createdAt', 'desc'), fs.limit(200));
+  fs.getDocs(q).then(function(snap){
+    if (snap.empty) { status.textContent = 'No players yet.'; return; }
+    status.textContent = snap.size + ' player(s) registered.';
+    snap.forEach(function(d){
+      var p = d.data();
+      var c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = '<div class="icon">&#127918;</div><h3></h3><span class="joined"></span>';
+      c.querySelector('h3').textContent = p.username;
+      var when = p.createdAt && p.createdAt.toDate ? p.createdAt.toDate().toLocaleDateString() : '';
+      c.querySelector('.joined').textContent = when ? 'Joined: ' + when : '';
+      list.appendChild(c);
+    });
+  }).catch(function(){
+    status.textContent = 'Could not load players. Please try again later.';
+  });
+}
+loadPlayers();
+
+document.getElementById('q').addEventListener('input', function(){
+  var s = this.value.toLowerCase().trim();
+  var cards = list.querySelectorAll('.card');
+  var shown = 0;
+  for (var i = 0; i < cards.length; i++) {
+    var ok = cards[i].querySelector('h3').textContent.toLowerCase().indexOf(s) !== -1;
+    cards[i].classList.toggle('hide', !ok);
+    if (ok) shown++;
+  }
+  if (cards.length > 0) status.textContent = shown > 0 ? shown + ' player(s) found.' : 'No player found.';
+});
+</script>
+</body>
+</html>
