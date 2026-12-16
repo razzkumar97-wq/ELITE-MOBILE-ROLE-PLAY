@@ -75,6 +75,7 @@ box.innerHTML =
   '<input id="user" placeholder="Username" autocomplete="off" style="display:none">' +
   '<input id="email" type="email" placeholder="Email" autocomplete="off">' +
   '<input id="pass" type="password" placeholder="Password">' +
+  '<a id="forgot" href="#" style="display:block;text-align:right;color:#f0d36d;font-size:13px;margin:0 0 12px">Forgot password?</a>' +
   '<button class="btn gold" id="go">LOGIN</button>' +
   '<button class="btn outline" id="close">CLOSE</button>' +
   '<p class="note">Your password is handled securely by Google Firebase. This site never sees it.</p>' +
@@ -106,6 +107,7 @@ function setTab(t){
   document.getElementById('tabLogin').className = t === 'login' ? 'on' : '';
   document.getElementById('tabReg').className = t === 'reg' ? 'on' : '';
   document.getElementById('user').style.display = t === 'reg' ? 'block' : 'none';
+  document.getElementById('forgot').style.display = t === 'login' ? 'block' : 'none';
   document.getElementById('go').textContent = t === 'login' ? 'LOGIN' : 'CREATE ACCOUNT';
   document.getElementById('msg').textContent = '';
 }
@@ -117,6 +119,18 @@ function niceError(code){
   if (code === 'auth/too-many-requests') return 'Too many tries. Please wait and try again.';
   if (code === 'auth/network-request-failed') return 'No internet. Please check your connection.';
   return 'Something went wrong. Please try again.';
+}
+function forgotPassword(){
+  var m = document.getElementById('msg');
+  var email = document.getElementById('email').value.trim();
+  if (!auth) { m.textContent = 'Please wait a moment and try again.'; return; }
+  if (email.indexOf('@') === -1) { m.textContent = 'Type your email above first, then tap Forgot password.'; return; }
+  m.textContent = 'Please wait...';
+  fb.sendPasswordResetEmail(auth, email).then(function(){
+    m.textContent = 'Reset link sent. Check your email (also check Spam).';
+  }).catch(function(e){
+    m.textContent = niceError(e.code);
+  });
 }
 function submitForm(){
   var m = document.getElementById('msg');
@@ -154,6 +168,7 @@ function submitForm(){
 document.getElementById('tabLogin').onclick = function(){ setTab('login'); };
 document.getElementById('tabReg').onclick = function(){ setTab('reg'); };
 document.getElementById('go').onclick = submitForm;
+document.getElementById('forgot').onclick = function(e){ e.preventDefault(); forgotPassword(); };
 document.getElementById('close').onclick = closeModal;
 box.onclick = function(e){ if (e.target === box) closeModal(); };
 showUser();
