@@ -5,13 +5,21 @@ icon.type = 'image/svg+xml';
 icon.href = 'logo.svg';
 document.head.appendChild(icon);
 
-// Menu: add the Staff tab to every page that does not have it yet.
+// Menu: add the Staff and Players tabs to every page that does not have them yet.
 var nav = document.querySelector('nav');
-if (nav && !nav.querySelector('a[href="staff.html"]')) {
-  var staffLink = document.createElement('a');
-  staffLink.href = 'staff.html';
-  staffLink.textContent = 'Staff';
-  nav.appendChild(staffLink);
+var extraTabs = [
+  { href: 'staff.html', text: 'Staff' },
+  { href: 'players.html', text: 'Players' }
+];
+if (nav) {
+  for (var k = 0; k < extraTabs.length; k++) {
+    if (!nav.querySelector('a[href="' + extraTabs[k].href + '"]')) {
+      var link = document.createElement('a');
+      link.href = extraTabs[k].href;
+      link.textContent = extraTabs[k].text;
+      nav.appendChild(link);
+    }
+  }
 }
 
 // Firebase settings. These are public and safe to show.
