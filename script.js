@@ -65,6 +65,55 @@ function savePlayer(u, name){
   }).catch(function(){});
 }
 
+// Celebration: a small "ding" sound made by code (no sound file needed).
+function playDing(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC();
+    var notes = [659, 784, 988, 1319];
+    for (var i = 0; i < notes.length; i++) {
+      (function(n){
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        var t = ctx.currentTime + n * 0.12;
+        o.type = 'sine';
+        o.frequency.value = notes[n];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(t);
+        o.stop(t + 0.45);
+      })(i);
+    }
+  } catch (e) {}
+}
+
+// Celebration: emoji fly up the screen and fade away, with the ding sound.
+function celebrate(list){
+  var emojis = list || ['🎉', '🥳', '🎊'];
+  playDing();
+  for (var i = 0; i < 28; i++) {
+    (function(){
+      var el = document.createElement('span');
+      var dur = 1.8 + Math.random() * 1.4;
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.cssText = 'position:fixed;bottom:-50px;z-index:99999;pointer-events:none;opacity:1;' +
+        'left:' + (Math.random() * 92) + 'vw;' +
+        'font-size:' + (24 + Math.random() * 22) + 'px;' +
+        'transition:transform ' + dur + 's ease-out,opacity ' + dur + 's ease-in;';
+      document.body.appendChild(el);
+      setTimeout(function(){
+        el.style.transform = 'translateY(-' + (70 + Math.random() * 40) + 'vh) rotate(' + (Math.random() * 360 - 180) + 'deg)';
+        el.style.opacity = '0';
+      }, 30 + Math.random() * 400);
+      setTimeout(function(){ el.remove(); }, 4500);
+    })();
+  }
+}
+
 // Sign In popup. It is created by JavaScript so every page shares it.
 var box = document.createElement('div');
 box.id = 'modal';
