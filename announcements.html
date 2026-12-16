@@ -131,6 +131,7 @@ function postNews(){
     document.getElementById('newsTitle').value = '';
     document.getElementById('newsBody').value = '';
     m.textContent = 'Posted!';
+    celebrate();
     loadNews();
   }).catch(function(){
     m.textContent = 'Could not post. Are you logged in as Admin?';
