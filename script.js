@@ -5,11 +5,14 @@ icon.type = 'image/svg+xml';
 icon.href = 'logo.svg';
 document.head.appendChild(icon);
 
-// Menu: add the Staff and Players tabs to every page that does not have them yet.
+// Menu: add the extra tabs to every page that does not have them yet.
 var nav = document.querySelector('nav');
 var extraTabs = [
   { href: 'staff.html', text: 'Staff' },
-  { href: 'players.html', text: 'Players' }
+  { href: 'players.html', text: 'Players' },
+  { href: 'report.html', text: 'Report' },
+  { href: 'administrator.html', text: 'Administrator' },
+  { href: 'leadership.html', text: 'Leadership' }
 ];
 if (nav) {
   for (var k = 0; k < extraTabs.length; k++) {
@@ -17,6 +20,7 @@ if (nav) {
       var link = document.createElement('a');
       link.href = extraTabs[k].href;
       link.textContent = extraTabs[k].text;
+      if (location.pathname.split('/').pop() === extraTabs[k].href) { link.className = 'on'; }
       nav.appendChild(link);
     }
   }
