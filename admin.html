@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="robots" content="noindex">
+<title>Admin Panel | ELITE MOBILE RP</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.item{background:#0c0c0e;border:1px solid #2a2412;border-radius:12px;padding:14px;margin:0 0 14px}
+.ihead{color:#f0d36d;font-weight:bold;margin:0 0 4px;word-break:break-word}
+.idate{color:#b58a22;font-size:12px;margin:0 0 10px}
+.line{margin:0 0 8px;word-break:break-word;white-space:pre-wrap}
+.line b{color:#d4af37}
+.line a{color:#f0d36d}
+.del{background:none;border:1px solid #b58a22;color:#f0d36d;border-radius:6px;padding:4px 10px;margin-top:6px;cursor:pointer}
+#panel{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none">ELITE MOBILE RP</a>
+    <button class="signin" id="signBtn" onclick="openModal()">Sign In</button>
+  </div>
+  <nav><a href="index.html">Home</a><a href="about.html">About Game</a><a href="rules.html">RP Rules</a><a href="organisations.html">Organisations</a><a href="join.html">How to Join</a><a href="announcements.html">Announcements</a></nav>
+</header>
+<main>
+
+<div class="pagehead"><h1>ADMIN PANEL</h1></div>
+<section>
+  <div class="box-text" id="note">Please Sign In as Admin.</div>
+
+  <div id="panel">
+    <h2>REPORTS / APPEALS</h2>
+    <div id="reportList"><div class="box-text">Loading...</div></div>
+
+    <h2>APPLICATIONS</h2>
+    <div id="appList"><div class="box-text">Loading...</div></div>
+  </div>
+</section>
+</main>
+<footer>
+  &copy; 2026 ELITE MOBILE RP. ALL RIGHTS RESERVED.
+  <span>YOUR CITY. YOUR RULES. YOUR LEGACY.</span>
+</footer>
+<script src="script.js"></script>
+<script>
+var admins = [
+  'l7aplAtWWEQXa7QJjr9fkKRBDCk1',
+  '3AElu5MNaxTp9trOAAVXtyFLMKI2'
+];
+var lastState = '';
+
+function isAdminUser(){
+  return currentUser && admins.indexOf(currentUser.uid) !== -1;
+}
+
+function addLine(parent, label, value, asLink){
+  var p = document.createElement('p');
+  p.className = 'line';
+  var b = document.createElement('b');
+  b.textContent = label + ': ';
+  p.appendChild(b);
+  if (asLink && (value.indexOf('http://') === 0 || value.indexOf('https://') === 0)) {
+    var a = document.createElement('a');
+    a.href = value;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = value;
+    p.appendChild(a);
+  } else {
+    p.appendChild(document.createTextNode(value));
+  }
+  parent.appendChild(p);
+}
+
+function makeItem(coll, d){
+  var x = d.data();
+  var box = document.createElement('div');
+  box.className = 'item';
+
+  var head = document.createElement('div');
+  head.className = 'ihead';
+  head.textContent = String(x.type || '').toUpperCase() + ' from ' + (x.username || '?');
+  box.appendChild(head);
+
+  var dt = document.createElement('div');
+  dt.className = 'idate';
+  if (x.createdAt) {
+    dt.textContent = x.createdAt.toDate().toLocaleString('en-GB');
+  }
+  box.appendChild(dt);
+
+  if (coll === 'reports') {
+    addLine(box, 'Player', String(x.target || ''));
+    addLine(box, 'Details', String(x.details || ''));
+    if (x.evidence) { addLine(box, 'Proof', String(x.evidence), true); }
+  } else {
+    addLine(box, 'Game name', String(x.gameName || ''));
+    addLine(box, 'Discord', String(x.discord || ''));
+    addLine(box, 'Experience', String(x.experience || ''));
+    addLine(box, 'Reason', String(x.reason || ''));
+    addLine(box, 'Hours per day', String(x.hours));
+  }
+
+  var del = document.createElement('button');
+  del.className = 'del';
+  del.textContent = 'DELETE';
+  del.onclick = function(){
+    if (confirm('Delete this?')) {
+      fs.deleteDoc(fs.doc(db, coll, d.id)).then(loadAll);
+    }
+  };
+  box.appendChild(del);
+  return box;
+}
+
+function loadList(coll, listId){
+  var list = document.getElementById(listId);
+  var q = fs.query(fs.collection(db, coll), fs.orderBy('createdAt', 'desc'));
+  fs.getDocs(q).then(function(snap){
+    list.innerHTML = '';
+    if (snap.empty) {
+      var e = document.createElement('div');
+      e.className = 'box-text';
+      e.textContent = 'Nothing here yet.';
+      list.appendChild(e);
+      return;
+    }
+    snap.forEach(function(d){ list.appendChild(makeItem(coll, d)); });
+  }).catch(function(){
+    list.textContent = 'Could not load. Please refresh.';
+  });
+}
+
+function loadAll(){
+  loadList('reports', 'reportList');
+  loadList('applications', 'appList');
+}
+
+function tick(){
+  if (!db || !fs) return;
+  var state = !currentUser ? 'out' : (isAdminUser() ? 'admin' : 'other');
+  if (state === lastState) return;
+  lastState = state;
+  var note = document.getElementById('note');
+  document.getElementById('panel').style.display = state === 'admin' ? 'block' : 'none';
+  note.style.display = state === 'admin' ? 'none' : 'block';
+  if (state === 'out') { note.textContent = 'Please Sign In as Admin.'; }
+  if (state === 'other') { note.textContent = 'This page is for Admins only.'; }
+  if (state === 'admin') { loadAll(); }
+}
+setInterval(tick, 500);
+</script>
+</body>
+</html>
