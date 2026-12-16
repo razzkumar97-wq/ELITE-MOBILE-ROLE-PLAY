@@ -94,7 +94,8 @@ function sendReport(){
     document.getElementById('rDetails').value = '';
     document.getElementById('rEvidence').value = '';
     m.textContent = 'Sent! Our staff will review it.';
-  }).catch(function(){
+     celebrate();
+ }).catch(function(){
     m.textContent = 'Could not send. Please try again.';
   });
 }
