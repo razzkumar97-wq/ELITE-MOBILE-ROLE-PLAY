@@ -5,6 +5,17 @@ icon.type = 'image/svg+xml';
 icon.href = 'logo.svg';
 document.head.appendChild(icon);
 
+// Menu design: round gold tabs. This style is added by JavaScript so every page shares it.
+var tabStyle = document.createElement('style');
+tabStyle.textContent =
+  'header nav{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 12px}' +
+  'header nav::-webkit-scrollbar{display:none}' +
+  'header nav a{flex:0 0 auto;white-space:nowrap;padding:8px 16px;border-radius:999px;border:1px solid #2a2412;background:#0c0c0e;color:#d9c27a;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:all .2s}' +
+  'header nav a:hover{border-color:#d4af37;color:#f0d36d;transform:translateY(-1px)}' +
+  'header nav a.on{background:linear-gradient(135deg,#f0d36d,#b58a22);border-color:#f0d36d;color:#050505;font-weight:700;box-shadow:0 0 14px rgba(212,175,55,.55)}' +
+  'header nav a#adminTab{border-style:dashed;border-color:#d4af37}';
+document.head.appendChild(tabStyle);
+
 // Menu: add the extra tabs to every page that does not have them yet.
 var nav = document.querySelector('nav');
 var extraTabs = [
@@ -24,6 +35,25 @@ if (nav) {
       nav.appendChild(link);
     }
   }
+}
+
+// Admin tab: only the admin accounts see it in the menu.
+var adminIds = [
+  'l7aplAtWWEQXa7QJjr9fkKRBDCk1',
+  '3AElu5MNaxTp9trOAAVXtyFLMKI2'
+];
+function showAdminTab(){
+  var old = document.getElementById('adminTab');
+  var isAdm = currentUser && adminIds.indexOf(currentUser.uid) !== -1;
+  if (isAdm && !old && nav) {
+    var a = document.createElement('a');
+    a.id = 'adminTab';
+    a.href = 'admin.html';
+    a.textContent = 'Admin';
+    if (location.pathname.split('/').pop() === 'admin.html') { a.className = 'on'; }
+    nav.appendChild(a);
+  }
+  if (!isAdm && old) { old.remove(); }
 }
 
 // Firebase settings. These are public and safe to show.
@@ -55,7 +85,7 @@ Promise.all([
   fs = m[2];
   auth = fb.getAuth(app);
   db = fs.getFirestore(app);
-  fb.onAuthStateChanged(auth, function(u){ currentUser = u; showUser(); });
+  fb.onAuthStateChanged(auth, function(u){ currentUser = u; showUser(); showAdminTab(); });
 }).catch(function(){});
 
 // Save the player's username in the public players list (only once per account).
